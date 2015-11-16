@@ -1,6 +1,7 @@
 imdone-atom Plugins
 ----
 I've recently completed the first release of a plugin architecture for [imdone-atom](https://atom.io/packages/imdone-atom).  The first plugin I wrote is the [imdone-atom-github](https://atom.io/packages/imdone-atom-github) plugin, which lets you search github issues and link them to your TODO comments or create issues from TODO comments.
+What follows is a guide to building your own plugins for [imdone-atom](https://atom.io/packages/imdone-atom).
 
 Plugins are atom packages
 ----
