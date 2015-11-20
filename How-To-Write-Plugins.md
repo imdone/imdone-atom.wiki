@@ -57,28 +57,24 @@ class Plugin extends Emitter
 
 ### constructor
 ```coffee
-constructor: (imdoneRepo, imdoneViewInterface) ->
+constructor: (imdoneRepo, pluginViewInterface) ->
 ```
 The constructor takes two params, [imdoneRepo](https://github.com/imdone/imdone-core/blob/master/lib/repository.js) and imdoneViewInterface.
 
-#### imdoneViewInterface
-This is a small object that exposes the following methods
+#### PluginViewInterface
+This is a small object that extends Emitter and exposes the following methods
 
-##### imdoneViewInterface#showPlugin
+##### pluginViewInterface#showPlugin
 ```coffee
   showPlugin: (plugin) ->
 ```
 Show plugin should be called with a plugin instance when you are ready to show your plugin.  Typically this is done when the plugin's taskButton is clicked. (We'll talk about that soon).
 
-##### imdoneViewInterface#selectTask
+##### pluginViewInterface#selectTask
 ```coffee
   selectTask: (id) ->
 ```
-if you want to highlight a task, call selectTask with the task id.
-
-##### imdoneViewInterface#emitter
-Returns the imdoneAtomView emitter that emits `board.update` when the board has been updated.
-
+if you want to highlight a task, call selectTask with the task id.  If you use this when a task icon is clicked and then update the repo, be sure to call this again when `board.update` is emitted.
 
 ### plugin#isReady
 ```coffee
@@ -97,6 +93,7 @@ This must return a jquery object, or space-pen-view and is displayed in the bott
 taskButton: (id) ->
 ```
 This must return a jquery link with an icon that will be displayed in each task.  `id` is the task id and can be used when calling selectTask.
+If you want to show the plugin when this button is clicked, add a `click` event listener that calls pluginViewInterface.showPlugin
 
 ### Events
 If your plugin depends on an async process to be fully initialized you should extend Emitter and return false on `isReady` until it completes then emit `ready` when it's done.
