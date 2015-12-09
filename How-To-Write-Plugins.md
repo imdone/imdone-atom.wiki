@@ -86,7 +86,7 @@ Should return true if the plugin is ready to be shown, false if not.
 ```coffee
   getView: ->
 ```
-This must return a jquery object, or space-pen-view and is displayed in the bottom pane of the imdon-atom tab when `imdoneViewInterface.showPlugin(plugin)` is called.
+This must return a jquery object, or space-pen-view and is displayed in the bottom pane of the imdon-atom tab when `pluginViewInterface.showPlugin(plugin)` is called.
 
 ### plugin#taskButton
 ```coffee
