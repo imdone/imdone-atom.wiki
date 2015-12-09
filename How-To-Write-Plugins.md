@@ -59,7 +59,7 @@ class Plugin extends Emitter
 ```coffee
 constructor: (imdoneRepo, pluginViewInterface) ->
 ```
-The constructor takes two params, [imdoneRepo](https://github.com/imdone/imdone-core/blob/master/lib/repository.js) and imdoneViewInterface.
+The constructor takes two params, [imdoneRepo](https://github.com/imdone/imdone-core/blob/master/lib/repository.js) and pluginViewInterface.
 
 #### PluginViewInterface
 This is a small object that extends Emitter and exposes the following methods
