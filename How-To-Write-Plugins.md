@@ -23,7 +23,7 @@ imdone-atom exposes it's plugin architecture through a service interface.  To co
 The main class
 ----
 Lets start with the main class...
-imdone-atom exposes the [plugin-manager](https://github.com/imdone/imdone-atom/blob/master/lib/plugin-manager.coffee).  This is where the plugin should be added and removed.  Don't misbehave!
+imdone-atom exposes the [plugin-manager](https://github.com/imdone/imdone-atom/blob/master/lib/plugin-manager.coffee).  This is where the plugin should be added and removed.
 
 ```coffeescript
 Plugin = require './plugin'
@@ -39,10 +39,10 @@ module.exports = ImdoneAtomGithub =
       default: 'none'
 
   deactivate: ->
-    @imdone.removePlugin Plugin if (@imdone && @imdone.removePlugin)
+    @imdone.removePlugin Plugin if @imdone
 
   consumeImdone: (@imdone) ->
-    @imdone.addPlugin(Plugin) if (@imdone && @imdone.addPlugin)
+    @imdone.addPlugin(Plugin) if @imdone
 ```
 
 The plugin class
